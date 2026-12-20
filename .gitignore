@@ -1,0 +1,28 @@
+# Data (download it, do not commit it)
+data/raw/
+data/processed/
+*.mat
+*_Normalized.csv
+*_Final_Export/
+
+# Trained models (re-created by the notebooks)
+*.joblib
+*.keras
+*.h5
+*.pkl
+saved_models_soh/
+Final_XGB_Model_B/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
