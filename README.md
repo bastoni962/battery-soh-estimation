@@ -142,6 +142,19 @@ and uses a random split, so it is not comparable with the models above.
 |---|---|
 | ![](results/figures/05_extratrees_unseen_B0018.png) | ![](results/figures/08_mlp_unseen_B0018.png) |
 
+**Re-run check (Dec 2026).** Every notebook in this repository was run again top to bottom with the four NASA
+files and current library versions (see `requirements.txt`), with no errors. The outputs saved in the notebooks
+are from that run.
+
+| Notebook | Original result | Re-run |
+|---|---|---|
+| 04 Extra Trees, unseen B0018 / B0006 | R² 0.99 / 0.80 | R² 0.990 / 0.802 (identical) |
+| 03 MLP, unseen B0018 / B0006 | R² 0.95 / 0.80 | R² 0.946 / 0.817 |
+| 05 XGBoost LOBO, mean of 4 cells | R² 0.81, RMSE 4.1 pts | R² 0.82, RMSE 4.0 pts |
+| 01 LSTM, random split | MAE 0.80 pts | MAE 0.85 pts |
+
+Small differences come from neural-network randomness and newer XGBoost / TensorFlow versions.
+
 **What the models listen to.** Permutation importance of the MLP ranks cell voltage first (an aged cell sags
 faster under the same load) and the temperature rate dT/dt second (higher internal resistance turns more energy
 into heat). For Extra Trees the top features are the time to fall to 3.6 V and 3.4 V: the same story from
@@ -186,7 +199,10 @@ battery-soh-estimation/
 ```
 
 The notebooks are the original Colab notebooks, kept with their outputs so every number and plot can be checked
-on GitHub. Only Colab metadata was removed and a short header cell was added to each. The step-by-step
+on GitHub. Changes made so they run anywhere, top to bottom:
+
+* Colab-only lines (`drive.mount`, `files.upload`) removed, Google Drive paths replaced with `../data/raw`, Colab metadata stripped, a short header cell added to each notebook.
+* Three small fixes to the saved originals: two statements that had merged onto one line (05), a leftover cell containing only a variable name (02), and the MLP test script now loads the newest model trained in the same notebook instead of a hard-coded run name (03). The step-by-step
 explanations in notebook 05 are in Arabic: I wrote them for myself while working through the pipeline.
 
 ## Setup
@@ -200,9 +216,14 @@ python scripts/download_nasa_data.py                    # or download by hand, s
 jupyter notebook notebooks/
 ```
 
-The notebooks were written for Google Colab with the data on Google Drive. To run them locally, skip the
-`drive.mount(...)` line and change the data path (`/content/drive/MyDrive/Colab Notebooks/...`) to `data/raw`.
-Easiest route: open a notebook in Colab, upload the four `.mat` files to Drive and run it as is.
+The notebooks read the data from `data/raw/` (relative path `../data/raw`), so start Jupyter in the repository
+and run each notebook from the `notebooks/` folder. Each notebook reads the `.mat` files itself, so they can be
+run in any order. Generated CSVs, trained models and logs are written next to the data (`data/raw/`) or to
+`outputs/`; both are ignored by git.
+
+**Google Colab:** in a new notebook run `!git clone https://github.com/bastoni962/battery-soh-estimation.git`,
+then `%cd battery-soh-estimation`, put the four `.mat` files into `data/raw/` (download script or upload), open
+the notebook you want from `notebooks/` and run all cells.
 
 ## How AI tools were used
 
@@ -226,5 +247,9 @@ Moffett Field, CA.
 
 **Laith Bastoni** · B.Sc. Electrical Engineering ·
 [laithbastoni.com](https://www.laithbastoni.com) · [LinkedIn](https://www.linkedin.com/in/laith-bastoni-76513824b)
+
+Graduation project at the German Jordanian University (team of two). All code in this repository was written by Laith Bastoni.
+
+Repository organised and documented with the help of Claude Code.
 
 Code: [MIT License](LICENSE). The NASA data keeps its own terms.

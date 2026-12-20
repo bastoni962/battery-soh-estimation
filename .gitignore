@@ -26,3 +26,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Run outputs (TensorBoard logs etc.)
+outputs/
