@@ -227,10 +227,9 @@ the notebook you want from `notebooks/` and run all cells.
 
 ## How AI tools were used
 
-ChatGPT and Gemini wrote much of the code. I set the method and checked every result.
+I wrote the code. ChatGPT and Gemini checked and revised parts of it.
 
-* **AI tools:** turned three copy-pasted per-cell scripts into one reusable pipeline; boilerplate for parsing the nested `.mat` files, plots and saving; learning curves, cycle-level metrics and permutation importance on request; fixed a grouping bug in the importance code.
-* **Me:** chose the SOH target, the leave-one-battery-out test and the features; ran every step and read every number and plot; rejected results that looked too good; caught places where comments and code disagreed; wrote my own explanation for every code block.
+I chose the SOH target, the leave-one-battery-out test and the features; ran every step and read every number and plot; rejected results that looked too good; and wrote my own explanation for every code block.
 
 ## Next steps
 
@@ -248,7 +247,7 @@ Moffett Field, CA.
 **Laith Bastoni** · B.Sc. Electrical Engineering ·
 [laithbastoni.com](https://www.laithbastoni.com) · [LinkedIn](https://www.linkedin.com/in/laith-bastoni-76513824b)
 
-Graduation project at the German Jordanian University (team of two). All code in this repository was written by Laith Bastoni.
+Graduation project at the German Jordanian University (team of two). Laith Bastoni wrote the code; see [How AI tools were used](#how-ai-tools-were-used).
 
 Repository organised and documented with the help of Claude Code.
 
